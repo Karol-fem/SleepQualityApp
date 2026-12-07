@@ -79,13 +79,13 @@ public class LightSensorActivity extends AppCompatActivity implements SensorEven
 
     private String getLightCategory(float lux)
     {
-        if (lux < 0.1f) {
+        if (lux <= 0.1f) {
             return "Темнота";
         } else if (lux <= 5.0f) {
             return "Очень слабый свет";
-        } else if (lux <= 50.0f) {
+        } else if (lux <= 30.0f) {
             return "Слабый свет";
-        } else if (lux <= 200.0f) {
+        } else if (lux <= 100.0f) {
             return "Умеренный свет";
         } else {
             return "Яркий свет";
