@@ -41,5 +41,6 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
     implementation("androidx.room:room-runtime:2.6.1")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.21.1")
     annotationProcessor("androidx.room:room-compiler:2.6.1")
 }
