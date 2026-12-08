@@ -45,6 +45,18 @@
         android:textColor="#FFFFFF"
         android:textSize="18sp" />
 
+
+    <Button
+        android:id="@+id/btnHistory"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#9E9E9E"
+        android:text="История"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+
+
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"

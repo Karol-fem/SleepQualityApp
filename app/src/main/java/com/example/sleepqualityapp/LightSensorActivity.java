@@ -9,6 +9,10 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.Executors;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -41,8 +45,21 @@ public class LightSensorActivity extends AppCompatActivity implements SensorEven
         }
 
         btnSaveLocation.setOnClickListener(v -> {
-            String message = String.format(Locale.getDefault(), "Место сохранено! %.1f lx", currentLux);
-            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+            SleepRecord record = new SleepRecord();
+            record.date = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(new Date());
+            record.luxValue = currentLux;
+            record.lightCategory = getLightCategory(currentLux);
+
+            AppDatabase db = AppDatabase.getInstance(this);
+            Context appContext = getApplicationContext();
+
+            Executors.newSingleThreadExecutor().execute(() -> {
+                db.sleepRecordDao().insert(record);
+                runOnUiThread(() -> {
+                    Toast.makeText(appContext, "Запись сохранена!", Toast.LENGTH_SHORT).show();
+                    finish();
+                });
+            });
         });
 
         btnBack.setOnClickListener(v -> finish());
