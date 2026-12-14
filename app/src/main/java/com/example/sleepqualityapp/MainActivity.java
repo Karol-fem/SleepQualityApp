@@ -6,17 +6,21 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class MainActivity extends AppCompatActivity
-{
+public class MainActivity extends AppCompatActivity {
+
+    private HealthConnectManager healthManager;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState)
-    {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        healthManager = new HealthConnectManager(this);
+        healthManager.initialize(this);
+
         Button btnSleep = findViewById(R.id.btnSleep);
         Button btnHistory = findViewById(R.id.btnHistory);
+        Button btnPrediction = findViewById(R.id.btnPrediction);
 
         btnSleep.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, LightSensorActivity.class)));
@@ -24,8 +28,9 @@ public class MainActivity extends AppCompatActivity
         btnHistory.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, HistoryActivity.class)));
 
-        Button btnPrediction = findViewById(R.id.btnPrediction);
         btnPrediction.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, PredictionActivity.class)));
+
+        healthManager.requestPermissions(this);
     }
 }
