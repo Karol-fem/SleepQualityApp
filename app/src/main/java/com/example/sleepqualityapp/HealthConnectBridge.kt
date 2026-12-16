@@ -43,7 +43,7 @@ class HealthConnectBridge(context: Context) {
         }
     }
 
-    @JvmName("readLastNightDataKt")
+    @JvmName("readLastNightDataLambda")
     fun readLastNightData(callback: (sleepHours: Float, avgHeartRate: Int) -> Unit) {
         scope.launch {
             var sleepHours = 0f
