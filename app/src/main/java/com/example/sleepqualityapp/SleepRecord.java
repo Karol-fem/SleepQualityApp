@@ -10,6 +10,7 @@ public class SleepRecord {
     @PrimaryKey(autoGenerate = true)
     public int id;
 
+    public float prediction;
     public String date;
     public float luxValue;
     public String lightCategory;
@@ -20,6 +21,25 @@ public class SleepRecord {
     public int subjectiveStress;
     public String timezone;
     public float daylightHours;
+
+    public int caffeineMg = 100;
+    public String smokingTime;
+    public int alcoholGrams = 0;
+    public String alcoholTime;
+    public String headacheTime;
+    public String medicationName;
+    public String medicationDose;
+    public String medicationTime;
+    public String customSymptoms;
+    public Float lightLux;
+    public Float perceptionGap;
+    public String manualSleepStart;
+    public String manualSleepEnd;
+    public String stressLogs;
+    public String medicationLogs;
+    public String smokingLogs;
+    public String alcoholLogs;
+    public String symptomLogs;
 
     public SleepRecord() {
     }
@@ -126,5 +146,109 @@ public class SleepRecord {
 
     public void setDaylightHours(float daylightHours) {
         this.daylightHours = daylightHours;
+    }
+
+    public int getCaffeineMg() {
+        return caffeineMg;
+    }
+
+    public void setCaffeineMg(int caffeineMg) {
+        this.caffeineMg = caffeineMg;
+    }
+
+    public String getSmokingTime() {
+        return smokingTime;
+    }
+
+    public void setSmokingTime(String smokingTime) {
+        this.smokingTime = smokingTime;
+    }
+
+    public int getAlcoholGrams() {
+        return alcoholGrams;
+    }
+
+    public void setAlcoholGrams(int alcoholGrams) {
+        this.alcoholGrams = alcoholGrams;
+    }
+
+    public String getAlcoholTime() {
+        return alcoholTime;
+    }
+
+    public void setAlcoholTime(String alcoholTime) {
+        this.alcoholTime = alcoholTime;
+    }
+
+    public String getHeadacheTime() {
+        return headacheTime;
+    }
+
+    public void setHeadacheTime(String headacheTime) {
+        this.headacheTime = headacheTime;
+    }
+
+    public String getMedicationName() {
+        return medicationName;
+    }
+
+    public void setMedicationName(String medicationName) {
+        this.medicationName = medicationName;
+    }
+
+    public String getMedicationDose() {
+        return medicationDose;
+    }
+
+    public void setMedicationDose(String medicationDose) {
+        this.medicationDose = medicationDose;
+    }
+
+    public String getMedicationTime() {
+        return medicationTime;
+    }
+
+    public void setMedicationTime(String medicationTime) {
+        this.medicationTime = medicationTime;
+    }
+
+    public String getCustomSymptoms() {
+        return customSymptoms;
+    }
+
+    public void setCustomSymptoms(String customSymptoms) {
+        this.customSymptoms = customSymptoms;
+    }
+
+    public Float getLightLux() {
+        return lightLux;
+    }
+
+    public void setLightLux(Float lightLux) {
+        this.lightLux = lightLux;
+    }
+
+    public Float getPerceptionGap() {
+        return perceptionGap;
+    }
+
+    public void setPerceptionGap(Float perceptionGap) {
+        this.perceptionGap = perceptionGap;
+    }
+
+    public String getManualSleepStart() {
+        return manualSleepStart;
+    }
+
+    public void setManualSleepStart(String manualSleepStart) {
+        this.manualSleepStart = manualSleepStart;
+    }
+
+    public String getManualSleepEnd() {
+        return manualSleepEnd;
+    }
+
+    public void setManualSleepEnd(String manualSleepEnd) {
+        this.manualSleepEnd = manualSleepEnd;
     }
 }

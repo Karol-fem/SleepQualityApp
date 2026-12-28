@@ -44,30 +44,6 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Уровень стресса (1-10, необязательно)"
-            android:textSize="16sp" />
-
-        <SeekBar
-            android:id="@+id/seekBarStress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:max="9"
-            android:progress="4" />
-
-        <TextView
-            android:id="@+id/tvStressValue"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="5"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
         <Button
             android:id="@+id/btnSaveRating"
             android:layout_width="match_parent"
@@ -77,24 +53,6 @@
             android:text="Сохранить оценку"
             android:textColor="#FFFFFF"
             android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btnPredict"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="#2196F3"
-            android:text="Сделать прогноз"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/tvPredictionResult"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center"
-            android:textSize="18sp" />
 
     </LinearLayout>
 </ScrollView>

@@ -6,77 +6,72 @@
     android:padding="16dp">
 
     <TextView
-        android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
         android:gravity="center"
         android:text="Sleep Quality App"
         android:textSize="24sp"
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/tvSubtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:gravity="center"
-        android:text="Анализ вашего сна на основе физиологии и среды"
-        android:textColor="#757575"
+        android:text="Дневник сна и прогноз"
         android:textSize="14sp" />
 
     <Button
-        android:id="@+id/btnSleep"
+        android:id="@+id/btnStartSleep"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="48dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:backgroundTint="#4CAF50"
         android:text="Я ложусь спать"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp" />
+        android:textColor="#FFFFFF" />
 
     <Button
-        android:id="@+id/btnPrediction"
+        android:id="@+id/btnWakeUp"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="16dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:backgroundTint="#2196F3"
-        android:text="Мой прогноз и оценка"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp" />
+        android:text="Я проснулся"
+        android:textColor="#FFFFFF" />
 
+    <Button
+        android:id="@+id/btnDayCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#9C27B0"
+        android:text="Карточка дня"
+        android:textColor="#FFFFFF" />
+
+    <Button
+        android:id="@+id/btnStats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#FF9800"
+        android:text="Статистика"
+        android:textColor="#FFFFFF" />
 
     <Button
         android:id="@+id/btnHistory"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="16dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:backgroundTint="#9E9E9E"
         android:text="История"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp" />
+        android:textColor="#FFFFFF" />
 
     <Button
         android:id="@+id/btnReadHealth"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="16dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:backgroundTint="#9E9E9E"
         android:text="Прочитать данные с часов"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Статус: ожидание"
-        android:textSize="16sp" />
+        android:textColor="#FFFFFF" />
 
 </LinearLayout>

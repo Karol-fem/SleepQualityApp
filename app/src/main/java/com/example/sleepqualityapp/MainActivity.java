@@ -19,19 +19,15 @@ public class MainActivity extends AppCompatActivity {
         healthManager = new HealthConnectManager(this);
         healthManager.initialize(this);
 
-        Button btnSleep = findViewById(R.id.btnSleep);
         Button btnHistory = findViewById(R.id.btnHistory);
-        Button btnPrediction = findViewById(R.id.btnPrediction);
         Button btnReadHealth = findViewById(R.id.btnReadHealth);
-
-        btnSleep.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, LightSensorActivity.class)));
+        Button btnStartSleep = findViewById(R.id.btnStartSleep);
+        Button btnWakeUp = findViewById(R.id.btnWakeUp);
+        Button btnStats = findViewById(R.id.btnStats);
+        Button btnDayCard = findViewById(R.id.btnDayCard);
 
         btnHistory.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, HistoryActivity.class)));
-
-        btnPrediction.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, PredictionActivity.class)));
 
         btnReadHealth.setOnClickListener(v -> {
             healthManager.requestPermissions(MainActivity.this);
@@ -51,5 +47,23 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
         });
+
+        btnStartSleep.setOnClickListener(v -> {
+            Intent serviceIntent = new Intent(this, LightForegroundService.class);
+            startForegroundService(serviceIntent);
+            Toast.makeText(this, "Запись света запущена", Toast.LENGTH_SHORT).show();
+        });
+
+        btnWakeUp.setOnClickListener(v -> {
+            Intent serviceIntent = new Intent(this, LightForegroundService.class);
+            stopService(serviceIntent);
+            Toast.makeText(this, "Запись света остановлена", Toast.LENGTH_SHORT).show();
+        });
+
+        btnStats.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, StatsActivity.class)));
+
+        btnDayCard.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, DayCardActivity.class)));
     }
 }

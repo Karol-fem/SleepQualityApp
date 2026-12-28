@@ -9,6 +9,11 @@
         <package android:name="com.google.android.apps.healthdata" />
     </queries>
 
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -45,6 +50,19 @@
             android:exported="false" />
         <activity
             android:name=".PredictionActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".LightForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <activity
+            android:name=".StatsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DayCardActivity"
             android:exported="false" />
     </application>
 
