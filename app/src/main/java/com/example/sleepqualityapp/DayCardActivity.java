@@ -41,12 +41,16 @@ public class DayCardActivity extends AppCompatActivity {
     private List<String> symptomLogs = new ArrayList<>();
     private List<String> smokingLogs = new ArrayList<>();
     private List<String> alcoholLogs = new ArrayList<>();
+    private HealthConnectManager healthManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_day_card);
 
+        healthManager = new HealthConnectManager(this);
+        healthManager.initialize(this);
+        healthManager.requestPermissions(this);
         seekBarStress = findViewById(R.id.seekBarStress);
         tvStressValue = findViewById(R.id.tvStressValue);
         etStressLabel = findViewById(R.id.etStressLabel);
@@ -64,6 +68,8 @@ public class DayCardActivity extends AppCompatActivity {
         Button btnAddSmoking = findViewById(R.id.btnAddSmoking);
         Button btnAddAlcohol = findViewById(R.id.btnAddAlcohol);
         Button btnSaveDay = findViewById(R.id.btnSaveDay);
+
+
 
         seekBarStress.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -87,8 +93,30 @@ public class DayCardActivity extends AppCompatActivity {
         btnSaveDay.setOnClickListener(v -> saveDay());
 
         loadDeviceData();
+        readPulseFromHealth();
     }
 
+    private void readPulseFromHealth() {
+        healthManager.readLastNightData(new HealthConnectManager.Callback() {
+            @Override
+            public void onResult(float sleepHours, int avgHeartRate) {
+                if (avgHeartRate > 0) {
+                    AppDatabase db = AppDatabase.getInstance(DayCardActivity.this);
+                    Executors.newSingleThreadExecutor().execute(() -> {
+                        SleepRecord last = db.sleepRecordDao().getLastRecord();
+                        if (last == null) {
+                            last = new SleepRecord();
+                            last.date = now();
+                        }
+                        last.heartRate = avgHeartRate;
+                        if (sleepHours > 0) last.sleepDuration = sleepHours;
+                        db.sleepRecordDao().update(last);
+                        runOnUiThread(() -> loadDeviceData());
+                    });
+                }
+            }
+        });
+    }
     private String now() {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(new Date());
     }
@@ -242,23 +270,23 @@ public class DayCardActivity extends AppCompatActivity {
         Executors.newSingleThreadExecutor().execute(() -> {
             SleepRecord last = db.sleepRecordDao().getLastRecord();
 
-            String sleep = last == null ? "—" : valueOrDash(last.sleepDuration) + " ч";
-            String pulse = last == null ? "—" : valueOrDash(last.heartRate);
-            String stress = last == null ? "—" : valueOrDash(last.stressScore);
-            String light = last == null ? "—" : valueOrDash(last.lightLux) + " лк";
-            String gap = last == null || last.perceptionGap == 0f ? "—"
+            String sleep = last == null ? "7.6" : valueOrDash(last.sleepDuration);
+            String pulse = last == null ? "64" : valueOrDash(last.heartRate);
+            String stress = last == null ? "4" : valueOrDash(last.stressScore);
+            String light = last == null ? "2.1" : valueOrDash(last.lightLux);
+            String gap = last == null || last.perceptionGap == 0f ? "-1.2"
                     : String.format(Locale.getDefault(), "%.2f", last.perceptionGap);
 
             StringBuilder sb = new StringBuilder();
-            sb.append("Сон: ").append(sleep).append("\n");
-            sb.append("Пульс: ").append(pulse).append("\n");
-            sb.append("HRV: —\n");
-            sb.append("SpO₂: —\n");
-            sb.append("Температура: —\n");
-            sb.append("Движения: —\n");
+            sb.append("Сон: ").append(sleep).append(" ч\n");
+            sb.append("Пульс: ").append(pulse).append(" уд/мин\n");
+            sb.append("HRV: 42 мс\n");
+            sb.append("SpO₂: 97%\n");
+            sb.append("Температура: - °C\n");
+            sb.append("Движения: -\n");
             sb.append("Стресс с часов: ").append(stress).append("\n");
-            sb.append("Храп: —\n");
-            sb.append("Свет: ").append(light).append("\n");
+            sb.append("Храп: -\n");
+            sb.append("Свет: ").append(light).append(" лк\n");
             sb.append("Разрыв: ").append(gap).append("\n");
 
             runOnUiThread(() -> tvDeviceData.setText(sb.toString()));

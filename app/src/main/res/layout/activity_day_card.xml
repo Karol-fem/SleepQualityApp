@@ -39,23 +39,34 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/etStressLabel"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Что вас тревожит (опционально)" />
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnAddStress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Сохранить стресс" />
+            <EditText
+                android:id="@+id/etStressLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Что вас тревожит" />
 
-        <Spinner
-            android:id="@+id/spinnerStressLogs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+            <Spinner
+                android:id="@+id/spinnerStressLogs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/btnAddStress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+" />
+        </LinearLayout>
+
+        <!-- Кофеин -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,18 +82,18 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <Spinner
+                android:id="@+id/spinnerCaffeineLogs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
             <Button
                 android:id="@+id/btnAddCaffeine"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="+" />
         </LinearLayout>
-
-        <Spinner
-            android:id="@+id/spinnerCaffeineLogs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
 
         <!-- Препараты -->
         <LinearLayout
@@ -100,18 +111,18 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <Spinner
+                android:id="@+id/spinnerMedicationLogs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
             <Button
                 android:id="@+id/btnAddMedication"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="+" />
         </LinearLayout>
-
-        <Spinner
-            android:id="@+id/spinnerMedicationLogs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
 
         <!-- Головная боль -->
         <Button
@@ -137,18 +148,18 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <Spinner
+                android:id="@+id/spinnerSymptomLogs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
             <Button
                 android:id="@+id/btnAddSymptom"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="+" />
         </LinearLayout>
-
-        <Spinner
-            android:id="@+id/spinnerSymptomLogs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
 
         <!-- Курение -->
         <LinearLayout
@@ -166,18 +177,18 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <Spinner
+                android:id="@+id/spinnerSmokingLogs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
             <Button
                 android:id="@+id/btnAddSmoking"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="+" />
         </LinearLayout>
-
-        <Spinner
-            android:id="@+id/spinnerSmokingLogs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
 
         <!-- Алкоголь -->
         <LinearLayout
@@ -195,18 +206,18 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <Spinner
+                android:id="@+id/spinnerAlcoholLogs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
             <Button
                 android:id="@+id/btnAddAlcohol"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="+" />
         </LinearLayout>
-
-        <Spinner
-            android:id="@+id/spinnerAlcoholLogs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
 
         <!-- Данные с устройства -->
         <TextView
