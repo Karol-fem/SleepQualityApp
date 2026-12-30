@@ -40,6 +40,17 @@ public class SleepRecord {
     public String smokingLogs;
     public String alcoholLogs;
     public String symptomLogs;
+    public float deepSleep;
+    public float remSleep;
+    public float glucose;
+    public float glucoseMax;
+    public float glucoseMin;
+    public float glucoseAvg;
+    public String exerciseLogs;
+    public int carbs;
+    public int fats;
+    public int fiber;
+    public String cyclePhase;
 
     public SleepRecord() {
     }
